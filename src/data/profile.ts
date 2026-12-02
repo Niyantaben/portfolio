@@ -170,7 +170,7 @@ export function sortInProgressFirst<T>(items: readonly T[], isInProgress: (item:
 
 export const PROJECTS: { title: string; kind: L; text: L; tags: string[]; inProgress?: boolean; link?: string }[] = [
   {
-    title: "Terraform + AWS Project",
+    title: "AWS Serverless Order Management System",
     kind: { en: "Cloud infrastructure", de: "Cloud-Infrastruktur" },
     text: {
       en: "Provisioning AWS infrastructure entirely as code with Terraform — networking, compute, and security set up in a repeatable way.",
