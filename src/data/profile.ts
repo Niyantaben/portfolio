@@ -149,7 +149,10 @@ export const SKILLS: { group: L; items: string[] }[] = [
     group: { en: "Soft Skills & Methodologies", de: "Soft Skills & Methoden" },
     items: ["Communication", "Teamwork", "Problem Solving", "Time Management", "Troubleshooting & Root Cause Analysis"],
   },
-
+  {
+    group: { en: "Monitoring, Observability & SRE ", de: "Monitoring, Observability & SRE" },
+    items: [ "Prometheus", "Grafana", "Amazon CloudWatch", "OpenTelemetry","Grafana Loki", "Alertmanager & Amazon SNS"],
+  },
 ];
 
 export const CERTIFICATIONS: { name: L; issuer: string; done: boolean }[] = [
