@@ -135,19 +135,20 @@ export const EDUCATION: TimelineItem[] = [
 ];
 
 export const SKILLS: { group: L; items: string[] }[] = [
-  { group: { en: "Cloud & Infrastructure", de: "Cloud & Infrastruktur" }, items: ["AWS", "Azure", "Terraform", "HCL", "Networking"] },
+  { group: { en: "Cloud & Infrastructure", de: "Cloud & Infrastruktur" }, items: ["AWS", "Azure", "Terraform & HCL (IaC)", "Networking"] },
   {
     group: { en: "DevOps & Tools", de: "DevOps & Tools" },
     items: ["Docker", "Kubernetes", "CI/CD", "Git/GitHub", "Linux", "Prometheus", "Grafana", "GitHub Actions"],
   },
   {
-    group: { en: "Programming Languages", de: "Programmiersprachen" },
-    items: ["C", "C++", "COBOL", "Java", "J2EE", "Python", "PHP", ".NET"],
+    group: { en: "Programming & Scripting Languages", de: "Programmier und Skriptsprachen" },
+    group: { en: "Programming & Scripting Languages", de: "Programmier und Skriptsprachen" },
+    items: ["C++", "COBOL", "Java", , "Python", "PHP", ".NET", "Bash / Shell", "YAML", "JSON"],
   },
-  { group: { en: "Databases", de: "Datenbanken" }, items: ["SQL", "NoSQL", "Oracle", "MongoDB"] },
+  { group: { en: "Databases", de: "Datenbanken" }, items: ["SQL", "NoSQL", "PostgreSQL", "Oracle", "MongoDB"] },
   {
-    group: { en: "Soft Skills", de: "Soft Skills" },
-    items: ["Communication", "Leadership", "Teamwork", "Problem Solving", "Critical Thinking", "Time Management", "Creativity"],
+    group: { en: "Soft Skills & Methodologies", de: "Soft Skills & Methoden" },
+    items: ["Communication", "Teamwork", "Problem Solving", "Time Management", "Troubleshooting & Root Cause Analysis"],
   },
 ];
 
