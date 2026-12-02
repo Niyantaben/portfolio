@@ -141,12 +141,13 @@ export const SKILLS: { group: L; items: string[] }[] = [
     items: ["Docker", "Kubernetes", "CI/CD", "Git/GitHub", "Linux","GitHub Actions"],
   },
   {
-    group: { en: "Programming & Scripting Languages", de: "Programmier und Skriptsprachen" },
+    group: { en: "Programming Languages", de: "Programmiersprache" },
     items: ["TypeScript / JavaScript", "Java","C++","Python", "PHP", ".NET", "COBOL", "Bash / Shell", "YAML", "JSON"],
   },
-  { group: { en: "Databases", de: "Datenbanken" }, items: ["SQL", "NoSQL", "PostgreSQL", "Oracle", "MongoDB"] },
+  { group: { en: "Databases", de: "Datenbanken" }, 
+   items: ["SQL", "NoSQL", "PostgreSQL", "Oracle", "MongoDB"] },
   {
-    group: { en: "Soft Skills & Methodologies", de: "Soft Skills & Methoden" },
+    group: { en: "Soft Skills", de: "Soft Skills" },
     items: ["Communication", "Teamwork", "Problem Solving", "Time Management", "Troubleshooting & Root Cause Analysis"],
   },
 ];
