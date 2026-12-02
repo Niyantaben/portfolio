@@ -138,17 +138,20 @@ export const SKILLS: { group: L; items: string[] }[] = [
   { group: { en: "Cloud & Infrastructure", de: "Cloud & Infrastruktur" }, items: ["AWS", "Azure", "Terraform & HCL (IaC)", "Networking"] },
   {
     group: { en: "DevOps & Tools", de: "DevOps & Tools" },
-    items: ["Docker", "Kubernetes", "CI/CD", "Git/GitHub", "Linux", "Prometheus", "Grafana", "GitHub Actions"],
+    items: ["Docker", "Kubernetes", "CI/CD", "Git/GitHub", "Linux","GitHub Actions"],
   },
   {
     group: { en: "Programming & Scripting Languages", de: "Programmier und Skriptsprachen" },
-    group: { en: "Programming & Scripting Languages", de: "Programmier und Skriptsprachen" },
-    items: ["C++", "COBOL", "Java", , "Python", "PHP", ".NET", "Bash / Shell", "YAML", "JSON"],
+    items: ["TypeScript / JavaScript", "Java","C++","Python", "PHP", ".NET", "COBOL", "Bash / Shell", "YAML", "JSON"],
   },
   { group: { en: "Databases", de: "Datenbanken" }, items: ["SQL", "NoSQL", "PostgreSQL", "Oracle", "MongoDB"] },
   {
     group: { en: "Soft Skills & Methodologies", de: "Soft Skills & Methoden" },
     items: ["Communication", "Teamwork", "Problem Solving", "Time Management", "Troubleshooting & Root Cause Analysis"],
+  },
+  {
+    group: { en: "Monitoring, Observability & SRE ", de: "Monitoring, Observability & SRE" },
+    items: [ "Prometheus", "Grafana", "Amazon CloudWatch", "OpenTelemetry","Grafana Loki", "Alertmanager & Amazon SNS"],
   },
 ];
 
