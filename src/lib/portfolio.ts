@@ -119,7 +119,7 @@ export async function savePortfolioSection<K extends PortfolioSection>(
   const { error } = await supabase.from("portfolio_content").upsert(
     {
       section,
-      data: value as unknown as Json,
+      data: value as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "section" },
