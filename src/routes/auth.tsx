@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { KeyRound, Lock, Mail, ShieldCheck } from "lucide-react";
+import { Lock, Mail, ShieldCheck } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,7 +25,6 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,30 +64,7 @@ function AuthPage() {
       return;
     }
     setSent(true);
-    toast.success("Confirmation link & code sent to your email.");
-  }
-
-  async function handleVerifyOtp(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    const code = otp.trim();
-    if (!code) {
-      setError("Please enter the code from your email.");
-      return;
-    }
-    setBusy(true);
-    const { error: verifyError } = await supabase.auth.verifyOtp({
-      email: email.trim().toLowerCase(),
-      token: code,
-      type: "email",
-    });
-    setBusy(false);
-    if (verifyError) {
-      setError(verifyError.message);
-      return;
-    }
-    toast.success("Signed in as admin.");
-    navigate({ to: "/admin", replace: true });
+    toast.success("Confirmation link sent to your email.");
   }
 
   return (
@@ -123,42 +99,23 @@ function AuthPage() {
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
             <Button type="submit" disabled={busy} className="w-full">
-              {busy ? "Sending..." : "Send login link / code"}
+              {busy ? "Sending..." : "Send confirmation email"}
             </Button>
           </form>
         ) : (
-          <form onSubmit={handleVerifyOtp} className="mt-6 space-y-4">
-            <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm text-muted-foreground">
+          <div className="mt-6 space-y-4">
+            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm text-muted-foreground">
               <p className="flex items-center gap-2 font-medium text-foreground">
                 <ShieldCheck className="h-4 w-4 text-primary" /> Check your inbox
               </p>
-              <p className="mt-1 text-xs">
-                Click the confirmation link sent to <span className="font-mono text-foreground">{email}</span>, or enter the code below.
+              <p className="mt-1.5 text-xs leading-relaxed">
+                We sent a confirmation link to <span className="font-mono text-foreground">{email}</span>. Click the link in your email to open the admin panel.
               </p>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="admin-otp">One-time code (optional)</Label>
-              <div className="relative">
-                <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  id="admin-otp"
-                  type="text"
-                  inputMode="numeric"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  placeholder="123456"
-                  className="pl-9 font-mono tracking-widest"
-                />
-              </div>
-            </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" disabled={busy} className="w-full">
-              {busy ? "Verifying..." : "Verify code"}
-            </Button>
             <Button type="button" variant="ghost" className="w-full" onClick={() => setSent(false)}>
               Use a different email
             </Button>
-          </form>
+          </div>
         )}
       </div>
     </div>

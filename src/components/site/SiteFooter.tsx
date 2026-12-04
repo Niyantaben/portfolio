@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Github, Linkedin, Lock, Mail, MapPin } from "lucide-react";
 import { PROFILE, UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 
@@ -23,6 +24,9 @@ export function SiteFooter() {
           <span className="flex items-center gap-1.5">
             <MapPin className="h-4 w-4" /> {PROFILE.location}
           </span>
+          <Link to="/auth" className="flex items-center gap-1.5 text-primary hover:text-primary/80">
+            <Lock className="h-3.5 w-3.5" /> Admin
+          </Link>
         </div>
       </div>
     </footer>
