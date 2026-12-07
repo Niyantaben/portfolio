@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Cloud, Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
-import { PROFILE, UI } from "@/data/profile";
+import { UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
+import { usePortfolio } from "@/lib/portfolio";
 
 const LINKS = [
   {
@@ -28,6 +29,7 @@ const LINKS = [
 
 export function SiteHeader() {
   const { t, lang, setLang, dark, toggleDark } = usePrefs();
+  const { data: portfolio } = usePortfolio();
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
@@ -38,7 +40,7 @@ export function SiteHeader() {
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary ring-2 ring-primary/40">
             <Cloud className="h-4 w-4" />
           </div>
-          <span className="font-display text-base font-semibold tracking-tight sm:text-lg">{PROFILE.name}</span>
+          <span className="font-display text-base font-semibold tracking-tight sm:text-lg">{portfolio.profile.name}</span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-medium md:flex">

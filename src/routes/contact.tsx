@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { FAQ, PROFILE, UI } from "@/data/profile";
+import { UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
+import { usePortfolio } from "@/lib/portfolio";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -24,6 +25,8 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const { t } = usePrefs();
+  const { data: portfolio } = usePortfolio();
+  const { profile, faq } = portfolio;
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-16">
@@ -31,16 +34,16 @@ function Contact() {
       <div className="rounded-xl border border-border bg-card p-6">
         <h3 className="font-semibold">{t(UI.profileDetails)}</h3>
         <div className="mt-4 space-y-4">
-          <a href={`mailto:${PROFILE.email}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
-            <Mail className="h-4 w-4 text-primary" /> {PROFILE.email}
+          <a href={`mailto:${profile.email}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
+            <Mail className="h-4 w-4 text-primary" /> {profile.email}
           </a>
           <p className="flex items-center gap-3 text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4 text-primary" /> {PROFILE.location}
+            <MapPin className="h-4 w-4 text-primary" /> {profile.location}
           </p>
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
+          <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
             <Github className="h-4 w-4 text-primary" /> github.com/Niyanta-cloud
           </a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
             <Linkedin className="h-4 w-4 text-primary" /> linkedin.com/in/niyantaben-patoliya
           </a>
         </div>
@@ -49,7 +52,7 @@ function Contact() {
       <section className="mt-20">
         <SectionHeading index="02" title={t(UI.faq)} />
         <Accordion type="single" collapsible className="rounded-xl border border-border bg-card px-6">
-          {FAQ.map((f, i) => (
+          {faq.map((f, i) => (
             <AccordionItem key={f.q.en} value={`q${i}`} className="last:border-b-0">
               <AccordionTrigger className="text-left">{t(f.q)}</AccordionTrigger>
               <AccordionContent className="text-muted-foreground">{t(f.a)}</AccordionContent>

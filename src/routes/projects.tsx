@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FolderGit2, Github } from "lucide-react";
-import { PROFILE, PROJECTS, UI, sortInProgressFirst } from "@/data/profile";
+import { UI, sortInProgressFirst } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
+import { usePortfolio } from "@/lib/portfolio";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const Route = createFileRoute("/projects")({
@@ -23,11 +24,13 @@ export const Route = createFileRoute("/projects")({
 
 function Projects() {
   const { t } = usePrefs();
+  const { data: portfolio } = usePortfolio();
+  const { profile, projects } = portfolio;
   return (
     <div className="mx-auto max-w-5xl px-5 py-16">
       <SectionHeading index="01" title={t(UI.projectsTitle)} />
       <div className="grid gap-5 sm:grid-cols-2">
-        {sortInProgressFirst(PROJECTS, (p) => Boolean(p.inProgress)).map((p) => (
+        {sortInProgressFirst(projects, (p) => Boolean(p.inProgress)).map((p) => (
           <article
             key={p.title}
             className="flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary"
@@ -69,7 +72,7 @@ function Projects() {
         ))}
       </div>
       <a
-        href={PROFILE.github}
+        href={profile.github}
         target="_blank"
         rel="noreferrer"
         className="mt-10 inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold transition-colors hover:border-primary"

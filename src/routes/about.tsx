@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Briefcase, GraduationCap } from "lucide-react";
-import { EDUCATION, EXPERIENCE, LANGUAGES, PILLARS, PROFILE, UI, type TimelineItem } from "@/data/profile";
+import { UI, type TimelineItem } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
+import { usePortfolio } from "@/lib/portfolio";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const Route = createFileRoute("/about")({
@@ -51,14 +52,16 @@ function Timeline({ items, icon: Icon }: { items: TimelineItem[]; icon: typeof B
 
 function About() {
   const { t } = usePrefs();
+  const { data: portfolio } = usePortfolio();
+  const { profile, pillars, experience, education, languages } = portfolio;
   return (
     <div className="mx-auto max-w-5xl px-5 py-16">
       <section>
         <SectionHeading index="01" title={t(UI.aboutTitle)} />
-        <p className="text-lg leading-relaxed">{t(PROFILE.intro)}</p>
-        <p className="mt-4 leading-relaxed text-muted-foreground">{t(PROFILE.about)}</p>
+        <p className="text-lg leading-relaxed">{t(profile.intro)}</p>
+        <p className="mt-4 leading-relaxed text-muted-foreground">{t(profile.about)}</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {PILLARS.map((p) => (
+          {pillars.map((p) => (
             <div key={p.title.en} className="rounded-xl border border-border bg-card p-6">
               <h3 className="font-semibold text-primary">{t(p.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(p.text)}</p>
@@ -69,18 +72,18 @@ function About() {
 
       <section id="experience" className="mt-20 scroll-mt-24">
         <SectionHeading index="02" title={t(UI.experience)} />
-        <Timeline items={EXPERIENCE} icon={Briefcase} />
+        <Timeline items={experience} icon={Briefcase} />
       </section>
 
       <section id="education" className="mt-20 scroll-mt-24">
         <SectionHeading index="03" title={t(UI.education)} />
-        <Timeline items={EDUCATION} icon={GraduationCap} />
+        <Timeline items={education} icon={GraduationCap} />
       </section>
 
       <section id="languages" className="mt-20 scroll-mt-24">
         <SectionHeading index="04" title={t(UI.languages)} />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {LANGUAGES.map((l) => (
+          {languages.map((l) => (
             <div key={l.name.en} className="rounded-xl border border-border bg-card p-5 text-center">
               <p className="font-semibold">{t(l.name)}</p>
               <p className="mt-1 font-mono text-sm text-primary">{t(l.level)}</p>

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cloud, Cpu, Terminal } from "lucide-react";
-import { PILLARS, PROFILE, UI, EXPERIENCE, CERTIFICATIONS, PROJECTS } from "@/data/profile";
+import { UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
+import { usePortfolio } from "@/lib/portfolio";
 
 
 export const Route = createFileRoute("/")({
@@ -26,10 +27,12 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t } = usePrefs();
+  const { data: portfolio } = usePortfolio();
+  const { profile, pillars, experience, certifications, projects } = portfolio;
   const stats = [
-    { value: `${EXPERIENCE.length}+`, label: { en: "Professional roles", de: "Berufliche Stationen" } },
-    { value: `${CERTIFICATIONS.length}`, label: { en: "Certifications", de: "Zertifikate" } },
-    { value: `${PROJECTS.length}`, label: { en: "Projects", de: "Projekte" } },
+    { value: `${experience.length}+`, label: { en: "Professional roles", de: "Berufliche Stationen" } },
+    { value: `${certifications.length}`, label: { en: "Certifications", de: "Zertifikate" } },
+    { value: `${projects.length}`, label: { en: "Projects", de: "Projekte" } },
   ];
 
   return (
@@ -42,12 +45,12 @@ function Home() {
               {t(UI.openToWork)}
             </span>
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              {PROFILE.name}
+              {profile.name}
             </h1>
-            <p className="mt-4 font-mono text-base text-primary sm:text-lg">{t(PROFILE.role)}</p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t(PROFILE.intro)}</p>
+            <p className="mt-4 font-mono text-base text-primary sm:text-lg">{t(profile.role)}</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t(profile.intro)}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {PROFILE.stack.map((s) => (
+              {profile.stack.map((s) => (
                 <span key={s} className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs">
                   {s}
                 </span>
@@ -111,8 +114,8 @@ function Home() {
         <h2 className="font-display text-3xl font-bold tracking-tight">{t(UI.highlights)}</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
-            { icon: Cloud, ...PILLARS[0]! },
-            { icon: Terminal, ...PILLARS[1]! },
+            { icon: Cloud, ...pillars[0]! },
+            { icon: Terminal, ...pillars[1]! },
             {
               icon: Cpu,
               title: { en: "Infrastructure as Code", de: "Infrastructure as Code" },

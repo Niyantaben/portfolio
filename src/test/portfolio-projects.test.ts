@@ -13,8 +13,8 @@ describe("Portfolio projects", () => {
     expect(p?.link).toMatch(/^https:\/\/github\.com\//);
   });
 
-  it("lists Terraform + AWS as completed with its repository link", () => {
-    const p = byTitle("Terraform + AWS Project");
+  it("lists the AWS Serverless project as completed with its repository link", () => {
+    const p = byTitle("AWS Serverless Order Management System");
 
     expect(p?.inProgress).toBeUndefined();
     expect(p?.link).toBe("https://github.com/Niyanta-cloud/AWS-Serverless-Order-Management-System");

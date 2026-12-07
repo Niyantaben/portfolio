@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Lock, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -36,12 +36,22 @@ function AuthPage() {
         navigate({ to: "/admin", replace: true });
       }
     });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (active && event === "SIGNED_IN") {
+        navigate({ to: "/admin", replace: true });
+      }
+    });
+
     return () => {
       active = false;
+      subscription.unsubscribe();
     };
   }, [navigate]);
 
-  async function handleSendCode(e: FormEvent) {
+  async function handleSendLink(e: FormEvent) {
     e.preventDefault();
     setError(null);
     const cleaned = email.trim().toLowerCase();
@@ -56,7 +66,10 @@ function AuthPage() {
     setBusy(true);
     const { error: authError } = await supabase.auth.signInWithOtp({
       email: cleaned,
-      options: { emailRedirectTo: `${window.location.origin}/admin` },
+      options: {
+        emailRedirectTo: `${window.location.origin}/admin`,
+        shouldCreateUser: false,
+      },
     });
     setBusy(false);
     if (authError) {
@@ -64,7 +77,19 @@ function AuthPage() {
       return;
     }
     setSent(true);
-    toast.success("Confirmation link sent to your email.");
+    toast.success("Confirmation email sent. Please check your inbox.");
+  }
+
+  async function handleOpenAdmin() {
+    setBusy(true);
+    setError(null);
+    const { data, error: authError } = await supabase.auth.getUser();
+    setBusy(false);
+    if (authError || !data.user) {
+      setError("Your email is not confirmed yet. Click the link in your email first, then try again.");
+      return;
+    }
+    navigate({ to: "/admin", replace: true });
   }
 
   return (
@@ -81,7 +106,7 @@ function AuthPage() {
         </div>
 
         {!sent ? (
-          <form onSubmit={handleSendCode} className="mt-6 space-y-4">
+          <form onSubmit={handleSendLink} className="mt-6 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="admin-email">Email address</Label>
               <div className="relative">
@@ -94,6 +119,7 @@ function AuthPage() {
                   placeholder="Enter owner email"
                   className="pl-9"
                   autoComplete="email"
+                  autoFocus
                 />
               </div>
             </div>
@@ -109,11 +135,24 @@ function AuthPage() {
                 <ShieldCheck className="h-4 w-4 text-primary" /> Check your inbox
               </p>
               <p className="mt-1.5 text-xs leading-relaxed">
-                We sent a confirmation link to <span className="font-mono text-foreground">{email}</span>. Click the link in your email to open the admin panel.
+                We sent a confirmation link to <span className="font-mono text-foreground">{email}</span>. After you click it, this page will open your admin dashboard automatically.
               </p>
             </div>
-            <Button type="button" variant="ghost" className="w-full" onClick={() => setSent(false)}>
-              Use a different email
+            {error && <p className="text-sm text-destructive">{error}</p>}
+            <Button type="button" className="w-full" disabled={busy} onClick={handleOpenAdmin}>
+              {busy ? "Checking confirmation..." : "I've confirmed my email — Open Admin"}
+              {!busy && <ArrowRight className="ml-2 h-4 w-4" />}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full"
+              onClick={() => {
+                setSent(false);
+                setError(null);
+              }}
+            >
+              Use a different email or resend
             </Button>
           </div>
         )}
