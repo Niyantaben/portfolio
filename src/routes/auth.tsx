@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, KeyRound, Lock, Mail, ShieldCheck } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,71 +25,68 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resetSent, setResetSent] = useState(false);
 
   useEffect(() => {
     let active = true;
     supabase.auth.getUser().then(({ data }) => {
-      if (active && data.user) {
-        navigate({ to: "/admin", replace: true });
-      }
+      if (active && data.user) navigate({ to: "/admin", replace: true });
     });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
-      if (active && event === "SIGNED_IN") {
-        navigate({ to: "/admin", replace: true });
-      }
-    });
-
     return () => {
       active = false;
-      subscription.unsubscribe();
     };
   }, [navigate]);
 
-  async function handleSendLink(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
+  function checkEmail(): string | null {
     const cleaned = email.trim().toLowerCase();
     if (!cleaned) {
       setError("Please enter your email address.");
-      return;
+      return null;
     }
     if (cleaned !== OWNER_EMAIL) {
       setError("Access is restricted to the portfolio owner email.");
+      return null;
+    }
+    return cleaned;
+  }
+
+  async function handleLogin(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    const cleaned = checkEmail();
+    if (!cleaned) return;
+    if (!password) {
+      setError("Please enter your password.");
       return;
     }
     setBusy(true);
-    const { error: authError } = await supabase.auth.signInWithOtp({
-      email: cleaned,
-      options: {
-        emailRedirectTo: `${window.location.origin}/admin`,
-        shouldCreateUser: false,
-      },
+    const { error: authError } = await supabase.auth.signInWithPassword({ email: cleaned, password });
+    setBusy(false);
+    if (authError) {
+      setError("Wrong email or password. If you have not set a password yet, click \"Set or reset password\".");
+      return;
+    }
+    toast.success("Welcome back!");
+    navigate({ to: "/admin", replace: true });
+  }
+
+  async function handleReset() {
+    setError(null);
+    const cleaned = checkEmail();
+    if (!cleaned) return;
+    setBusy(true);
+    const { error: authError } = await supabase.auth.resetPasswordForEmail(cleaned, {
+      redirectTo: `${window.location.origin}/reset-password`,
     });
     setBusy(false);
     if (authError) {
       setError(authError.message);
       return;
     }
-    setSent(true);
-    toast.success("Confirmation email sent. Please check your inbox.");
-  }
-
-  async function handleOpenAdmin() {
-    setBusy(true);
-    setError(null);
-    const { data, error: authError } = await supabase.auth.getUser();
-    setBusy(false);
-    if (authError || !data.user) {
-      setError("Your email is not confirmed yet. Click the link in your email first, then try again.");
-      return;
-    }
-    navigate({ to: "/admin", replace: true });
+    setResetSent(true);
   }
 
   return (
@@ -105,57 +102,36 @@ function AuthPage() {
           </div>
         </div>
 
-        {!sent ? (
-          <form onSubmit={handleSendLink} className="mt-6 space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="admin-email">Email address</Label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  id="admin-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter owner email"
-                  className="pl-9"
-                  autoComplete="email"
-                  autoFocus
-                />
-              </div>
+        <form onSubmit={handleLogin} className="mt-6 space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="admin-email">Email address</Label>
+            <div className="relative">
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input id="admin-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter owner email" className="pl-9" autoComplete="email" autoFocus />
             </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" disabled={busy} className="w-full">
-              {busy ? "Sending..." : "Send confirmation email"}
-            </Button>
-          </form>
-        ) : (
-          <div className="mt-6 space-y-4">
-            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm text-muted-foreground">
-              <p className="flex items-center gap-2 font-medium text-foreground">
-                <ShieldCheck className="h-4 w-4 text-primary" /> Check your inbox
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed">
-                We sent a confirmation link to <span className="font-mono text-foreground">{email}</span>. After you click it, this page will open your admin dashboard automatically.
-              </p>
-            </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="button" className="w-full" disabled={busy} onClick={handleOpenAdmin}>
-              {busy ? "Checking confirmation..." : "I've confirmed my email — Open Admin"}
-              {!busy && <ArrowRight className="ml-2 h-4 w-4" />}
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              className="w-full"
-              onClick={() => {
-                setSent(false);
-                setError(null);
-              }}
-            >
-              Use a different email or resend
-            </Button>
           </div>
-        )}
+          <div className="space-y-2">
+            <Label htmlFor="admin-password">Password</Label>
+            <div className="relative">
+              <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input id="admin-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" className="pl-9" autoComplete="current-password" />
+            </div>
+          </div>
+          {error && <p className="text-sm text-destructive">{error}</p>}
+          {resetSent && (
+            <p className="flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3 text-xs text-muted-foreground">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              We emailed you a link to set your password. Open it, choose a password, then log in here.
+            </p>
+          )}
+          <Button type="submit" disabled={busy} className="w-full">
+            {busy ? "Please wait..." : "Log in"}
+            {!busy && <ArrowRight className="ml-2 h-4 w-4" />}
+          </Button>
+          <Button type="button" variant="ghost" className="w-full" disabled={busy} onClick={handleReset}>
+            Set or reset password
+          </Button>
+        </form>
       </div>
     </div>
   );
