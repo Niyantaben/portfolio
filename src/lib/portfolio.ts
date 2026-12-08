@@ -109,6 +109,9 @@ export function usePortfolio() {
   return useQuery({
     ...portfolioQueryOptions,
     initialData: DEFAULT_PORTFOLIO,
+    // The bundled content is only a placeholder while the latest saved content loads.
+    // Marking it stale makes public pages refresh immediately after admin logout.
+    initialDataUpdatedAt: 0,
   });
 }
 
