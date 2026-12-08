@@ -102,19 +102,39 @@ function AuthPage() {
           </div>
         </div>
 
-        <form onSubmit={handleLogin} className="mt-6 space-y-4">
+        <form onSubmit={handleLogin} autoComplete="off" className="mt-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="admin-email">Email address</Label>
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input id="admin-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter owner email" className="pl-9" autoComplete="email" autoFocus />
+              <Input
+                id="admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter owner email"
+                className="pl-9"
+                autoComplete="new-password"
+                aria-autocomplete="none"
+                spellCheck={false}
+                autoFocus
+              />
             </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="admin-password">Password</Label>
             <div className="relative">
               <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input id="admin-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" className="pl-9" autoComplete="current-password" />
+              <Input
+                id="admin-password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter password"
+                className="pl-9"
+                autoComplete="new-password"
+                aria-autocomplete="none"
+              />
             </div>
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
