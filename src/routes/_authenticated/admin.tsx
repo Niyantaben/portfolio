@@ -17,6 +17,7 @@ import { ProjectsEditor } from "@/components/admin/ProjectsEditor";
 import { CertificationsEditor, SkillsEditor } from "@/components/admin/SkillsCertsEditor";
 import { TimelineEditor } from "@/components/admin/TimelineEditor";
 import { LanguagesFaqEditor } from "@/components/admin/LanguagesFaqEditor";
+import { PasswordCard } from "@/components/admin/PasswordCard";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -47,7 +48,7 @@ function AdminDashboard() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
+    navigate({ to: "/", replace: true });
   }
 
   async function handleSave<K extends PortfolioSection>(section: K, value: PortfolioData[K], label: string) {
@@ -98,6 +99,8 @@ function AdminDashboard() {
           </Button>
         </div>
       </div>
+
+      <PasswordCard />
 
       <Tabs defaultValue="projects" className="mt-8">
         <TabsList className="flex h-auto flex-wrap justify-start gap-1">
