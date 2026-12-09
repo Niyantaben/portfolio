@@ -3,6 +3,7 @@ import { ArrowRight, Cloud, Cpu, Terminal } from "lucide-react";
 import { UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 import { usePortfolio } from "@/lib/portfolio";
+import { AboutSection, ContactSection, ProjectsSection, SkillsSection } from "@/components/site/Sections";
 
 
 export const Route = createFileRoute("/")({
@@ -37,7 +38,7 @@ function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-grid">
+      <section id="top" className="relative overflow-hidden bg-grid">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
@@ -58,13 +59,15 @@ function Home() {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/contact"
+                to="/"
+                hash="contact"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 {t(UI.contactMe)} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/projects"
+                to="/"
+                hash="projects"
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold transition-colors hover:border-primary"
               >
                 {t(UI.viewProjects)}
@@ -133,6 +136,10 @@ function Home() {
           ))}
         </div>
       </section>
+      <AboutSection />
+      <SkillsSection />
+      <ProjectsSection />
+      <ContactSection />
     </>
   );
 }
