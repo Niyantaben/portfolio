@@ -1,19 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Github, Linkedin, Lock, Mail, MapPin } from "lucide-react";
-import { UI } from "@/data/profile";
-import { usePrefs } from "@/lib/i18n";
 import { usePortfolio } from "@/lib/portfolio";
 
 export function SiteFooter() {
-  const { t } = usePrefs();
   const { data: portfolio } = usePortfolio();
   const { profile } = portfolio;
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} {profile.name}. {t(UI.rights)}
-        </p>
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-end">
         <div className="flex flex-wrap items-center gap-5">
           <a href={`mailto:${profile.email}`} className="flex items-center gap-1.5 hover:text-foreground">
             <Mail className="h-4 w-4" /> Email
